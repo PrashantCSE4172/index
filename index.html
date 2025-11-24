@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wanderly — Explore Beautiful Destinations</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0ea5a4; /* teal */
+      --dark:#0f172a;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.06);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--dark); background: linear-gradient(180deg,#f8fafc, #eef2f7);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.85);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(16,24,40,0.04)}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    .nav{display:flex;align-items:center;gap:18px;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--dark);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center;padding:50px 0}
+    .hero-left h1{font-size:40px;margin:0 0 14px}
+    .hero-left p{margin:0 0 18px;color:var(--muted)}
+    .search{display:flex;gap:8px;background:white;padding:10px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+    .search input{border:0;outline:none;padding:10px 12px;font-size:14px}
+    .search button{background:var(--accent);border:0;color:white;padding:10px 14px;border-radius:10px;font-weight:700}
+
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.7),white);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(2,6,23,0.08)}
+    .stat-row{display:flex;gap:12px;justify-content:space-between;margin-top:14px}
+    .stat{flex:1;text-align:center}
+    .stat strong{display:block;font-size:18px}
+    .stat span{display:block;color:var(--muted);font-size:13px}
+
+    /* Sections */
+    section{padding:48px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(2,6,23,0.06);overflow:hidden}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+    .card h3{margin:12px 0 6px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+
+    /* About & Contact */
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:24px}
+    form{background:white;padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(2,6,23,0.06)}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid #e6e9ee;margin-bottom:12px;font-size:14px}
+    button[type=submit]{background:var(--accent);color:white;padding:12px 14px;border-radius:10px;border:0;font-weight:700;width:100%}
+
+    footer{padding:28px 0;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;}
+      .two-col{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+    }
+    @media (max-width:520px){
+      .container{padding:12px}
+      .hero-left h1{font-size:28px}
+      .hero-card{display:none}
+    }
+
+    /* Small utilities */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);font-weight:700}
+    .center{display:flex;align-items:center;justify-content:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <div style="font-weight:800">Wanderly</div>
+          <div style="font-size:12px;color:var(--muted)">Travel & Experiences</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="cta" href="#contact">Plan Trip</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>See the world. Find your next great escape.</h1>
+        <p>Handpicked destinations, local experiences, and flexible itineraries — all in one place. Start exploring curated trips that suit your vibe.</p>
+
+        <div class="search" role="search" aria-label="Search destinations">
+          <input type="search" placeholder="Search city or experience, e.g. Bali, hiking" />
+          <button aria-label="search">Explore</button>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <span class="pill">Adventure</span>
+          <span class="pill">Beaches</span>
+          <span class="pill">Culture</span>
+          <span class="pill">Road Trips</span>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="beach" style="width:84px;height:84px;object-fit:cover;border-radius:12px">
+          <div>
+            <div style="font-weight:800">Top Pick: Maldives</div>
+            <div class="muted" style="font-size:13px">7 days • Beach & snorkeling</div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><strong>120+</strong><span>Destinations</span></div>
+          <div class="stat"><strong>12k</strong><span>Happy Travelers</span></div>
+          <div class="stat"><strong>4.9</strong><span>Avg Rating</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="destinations">
+      <h2 style="margin-bottom:10px">Popular Destinations</h2>
+      <p class="muted" style="margin-top:0;margin-bottom:18px">Explore a few of our most loved places — handpicked and perfect for every type of traveler.</p>
+
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Santorini">
+          <h3>Santorini, Greece</h3>
+          <p class="muted">Whitewashed villages, blue domes, and dreamy sunsets over the Aegean Sea.</p>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Kyoto">
+          <h3>Kyoto, Japan</h3>
+          <p class="muted">Ancient temples, serene gardens, and seasonal cherry blossoms.</p>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1483683804023-6ccfcf3b4f9f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Iceland">
+          <h3>Iceland</h3>
+          <p class="muted">Glaciers, geothermal springs, and dramatic northern landscapes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiences">
+      <h2 style="margin-bottom:10px">Featured Experiences</h2>
+      <p class="muted" style="margin-top:0;margin-bottom:18px">Local guides and small-group activities — crafted to make memories, not just photos.</p>
+
+      <div class="grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="hike">
+          <h3>Volcano Hike & Stargazing</h3>
+          <p class="muted">Sunset hike followed by a guided stargazing session away from city lights.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="kayak">
+          <h3>Mangrove Kayaking</h3>
+          <p class="muted">Explore quiet waterways with an experienced naturalist guide.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="market">
+          <h3>Street Food Walking Tour</h3>
+          <p class="muted">Taste the city through its markets — small bites, big flavors.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin-bottom:10px">Photo Gallery</h2>
+      <div class="gallery" aria-hidden="false">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="gallery1">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="gallery2">
+        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="gallery3">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="gallery4">
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="two-col">
+        <div>
+          <h2>About Wanderly</h2>
+          <p class="muted">Wanderly is a boutique travel curator focused on meaningful trips that connect you with local culture and nature. We work with small operators to craft experiences that support communities while giving travelers authentic memories.</p>
+
+          <h3 style="margin-top:18px">Why travel with us?</h3>
+          <ul class="muted">
+            <li>Small groups and vetted local guides</li>
+            <li>Sustainable and community-first itineraries</li>
+            <li>Flexible booking and travel support</li>
+          </ul>
+        </div>
+
+        <aside>
+          <h3 style="margin-top:0">Plan your trip</h3>
+          <form id="contact" onsubmit="event.preventDefault(); alert('Thanks! This is a demo form.');">
+            <label for="name">Name</label>
+            <input id="name" placeholder="Your full name" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+
+            <label for="destination">Preferred destination</label>
+            <select id="destination">
+              <option>Any</option>
+              <option>Santorini</option>
+              <option>Maldives</option>
+              <option>Kyoto</option>
+              <option>Iceland</option>
+            </select>
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Tell us what kind of trip you'd like"></textarea>
+
+            <button type="submit">Send Inquiry</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:800">Wanderly</div>
+        <div class="muted" style="font-size:13px">© <span id="year"></span> Wanderly Travel Co.</div>
+      </div>
+      <div class="muted">Made with ♥ for curious travelers</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
